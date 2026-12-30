@@ -536,6 +536,17 @@
       border-color: rgba(230, 57, 70, 0.55);
     }
 
+    .timer-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: rgba(78, 168, 222, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(78, 168, 222, 0.45);
+    }
+
     .credibility-meter { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .hearts { color: var(--accent-red); font-size: 1.1rem; letter-spacing: 2px; }
 
@@ -1058,6 +1069,7 @@
         <span class="difficulty-pill diff-1" id="difficultyBadge"></span>
       </div>
       <div class="credibility-meter">
+        <span class="timer-pill" id="timerDisplay">⏱ 00:00</span>
         <span class="heal-pill ready" id="healBadge">💖 Max HP</span>
         <span id="uiCredibility"></span>
         <span class="hearts" id="heartsDisplay">♥♥♥</span>
@@ -1091,7 +1103,8 @@
     <div class="modal-card" style="text-align: center;">
       <div style="font-size: 3rem; margin-bottom: 10px;" id="endEmoji">🏆</div>
       <div class="modal-title" style="font-size: 1.4rem; margin-bottom: 10px;" id="endTitle"></div>
-      <p style="color: var(--text-muted); margin-bottom: 20px;" id="endDesc"></p>
+      <p style="color: var(--text-muted); margin-bottom: 12px;" id="endDesc"></p>
+      <div class="timer-pill" id="endTimeDisplay" style="display: inline-block; font-size: 1rem; padding: 6px 14px; margin-bottom: 20px;">⏱ 00:00</div>
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <button class="btn-primary" id="restartBtn" type="button"></button>
         <button class="btn-icon" id="backToMenuBtn" type="button" style="justify-content: center; padding: 10px;">🏠 <span id="uiBackMenu"></span></button>
@@ -1151,6 +1164,7 @@
         lexiconBtn: "Lexicon",
         lexiconTitle: "Pocket Logic Lexicon",
         credibility: "Credibility:",
+        finishTime: "⏱ Time: {time}",
         healLabel: "💖 Heal {done}/{req}",
         healFull: "💖 Max HP",
         healDisabled: "🚫 No Heal (Lv.9+)",
@@ -1218,6 +1232,7 @@
         lexiconBtn: "邏輯詞典",
         lexiconTitle: "隨身邏輯詞典",
         credibility: "法庭信譽：",
+        finishTime: "⏱ 完成時間：{time}",
         healLabel: "💖 連勝回血 {done}/{req}",
         healFull: "💖 信譽已滿",
         healDisabled: "🚫 停用回血 (Lv.9+)",
@@ -1544,7 +1559,10 @@
       phaseSolved: false,
       hintUsedThisPhase: false,
       hintTargetId: null,
-      isTransitioning: false
+      isTransitioning: false,
+      elapsedMs: 0,
+      timerStart: 0,
+      timerInterval: null
     };
 
     const el = {
@@ -1578,6 +1596,7 @@
       caseProgress: document.getElementById("caseProgress"),
       phaseBadge: document.getElementById("phaseBadge"),
       difficultyBadge: document.getElementById("difficultyBadge"),
+      timerDisplay: document.getElementById("timerDisplay"),
       healBadge: document.getElementById("healBadge"),
       uiCredibility: document.getElementById("uiCredibility"),
       heartsDisplay: document.getElementById("heartsDisplay"),
@@ -1598,6 +1617,7 @@
       endEmoji: document.getElementById("endEmoji"),
       endTitle: document.getElementById("endTitle"),
       endDesc: document.getElementById("endDesc"),
+      endTimeDisplay: document.getElementById("endTimeDisplay"),
       restartBtn: document.getElementById("restartBtn"),
       backToMenuBtn: document.getElementById("backToMenuBtn"),
       uiBackMenu: document.getElementById("uiBackMenu")
@@ -1627,6 +1647,39 @@
         shuffledFallacies: shuffle(c.options),
         shuffledPreOptions: shuffle(c.preGame.options)
       }));
+    }
+
+    function formatTime(ms) {
+      const totalSec = Math.floor(ms / 1000);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+    }
+
+    function updateTimerDisplay() {
+      const ms = state.timerInterval ? Date.now() - state.timerStart : state.elapsedMs;
+      if (el.timerDisplay) {
+        el.timerDisplay.textContent = `⏱ ${formatTime(ms)}`;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.elapsedMs = 0;
+      state.timerStart = Date.now();
+      updateTimerDisplay();
+      state.timerInterval = setInterval(updateTimerDisplay, 250);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        state.elapsedMs = Date.now() - state.timerStart;
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      updateTimerDisplay();
     }
 
     function updateHintButton() {
@@ -2127,9 +2180,11 @@
     }
 
     function showEndModal(isVictory) {
+      stopTimer();
       el.endEmoji.textContent = isVictory ? "🏆" : "🔨";
       el.endTitle.textContent = isVictory ? t("victoryTitle") : t("defeatTitle");
       el.endDesc.textContent = isVictory ? t("victoryDesc") : t("defeatDesc");
+      el.endTimeDisplay.textContent = t("finishTime").replace("{time}", formatTime(state.elapsedMs));
       el.restartBtn.textContent = t("restartBtn");
       el.endModal.classList.add("open");
     }
@@ -2153,12 +2208,16 @@
       el.tutorialScreen.classList.add("hidden");
       el.startScreen.classList.add("hidden");
       hideFeedback();
+      startTimer();
       renderAll();
     }
 
     function toggleLanguage() {
       state.lang = state.lang === "en" ? "zh" : "en";
       renderAll();
+      if (el.endModal.classList.contains("open")) {
+        el.endTimeDisplay.textContent = t("finishTime").replace("{time}", formatTime(state.elapsedMs));
+      }
       if (el.feedbackBox.classList.contains("show") && state.deck.length) {
         const currentCase = state.deck[state.caseIdx];
         if (state.phase === "minigame") {
@@ -2195,8 +2254,8 @@
     el.closeLexiconBtn.addEventListener("click", () => el.lexiconModal.classList.remove("open"));
     el.lexiconModal.addEventListener("click", (e) => { if (e.target === el.lexiconModal) el.lexiconModal.classList.remove("open"); });
 
-    el.homeBrandBtn.addEventListener("click", () => el.startScreen.classList.remove("hidden"));
-    el.backToMenuBtn.addEventListener("click", () => { el.endModal.classList.remove("open"); el.startScreen.classList.remove("hidden"); });
+    el.homeBrandBtn.addEventListener("click", () => { stopTimer(); el.startScreen.classList.remove("hidden"); });
+    el.backToMenuBtn.addEventListener("click", () => { stopTimer(); el.endModal.classList.remove("open"); el.startScreen.classList.remove("hidden"); });
 
     el.hintBtn.addEventListener("click", useHint);
     el.submitBtn.addEventListener("click", handleAction);
