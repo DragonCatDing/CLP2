@@ -1251,9 +1251,9 @@
           howStep2: "<strong>Courtroom Trial:</strong> Tap the flawed step in the logic tree and counter it with the matching Fallacy Card.",
           howStep3: "<strong>Healing & Hints:</strong> Clear <strong>" + HEAL_STREAK_LOW + " streak</strong> (Lv.1–5) or <strong>" + HEAL_STREAK_HIGH + " streak</strong> (Lv.6–8) to restore <strong>+1 Heart</strong>. Healing is <strong>disabled at Lv.9–10</strong>! Finish <strong>" + HINT_UNLOCK_CASES + " cases</strong> to unlock Hints.",
           startBtn: "START TRIAL (20 CASES)",
-          tutorialBtn: "遊戲教學 (Tutorial)",
+          tutorialBtn: "How to Play (Tutorial)",
           headerTutBtn: "Tutorial",
-          tutPageTitle: "📘 遊戲教學 • How to Play",
+          tutPageTitle: "📘 How to Play • 遊戲教學",
           backHomeBtn: "← Back to Home",
           backMenu: "Back to Start Page",
           lexiconBtn: "Lexicon",
@@ -1411,44 +1411,6 @@
       };
 
       const TUTORIAL_CONTENT = {
-        zh: [
-          {
-            badge: "階段 1", badgeClass: "", title: "🔍 開庭前蒐證小遊戲",
-            desc: "每宗案件開庭前，你必須先根據線索板上的條件，找出唯一符合所有條件的嫌疑人或證據。",
-            bullets: [
-              "仔細閱讀「本案線索」裡的每一條規則，所有條件必須<strong>同時成立</strong>。",
-              "點擊卡片右上角的「排除」按鈕可暫時劃掉明顯不符的選項，方便縮小範圍。",
-              "選中唯一正確的目標後，點擊底部「鎖定目標！」即可進入法庭審判。"
-            ]
-          },
-          {
-            badge: "階段 2", badgeClass: "gold", title: "⚖️ 法庭審判：找出邏輯漏洞",
-            desc: "進入法庭後，證人或檢察官會提出一段有缺陷的推論。你需要完成兩步反駁：",
-            bullets: [
-              "<strong>第一步：</strong>點擊「邏輯推演樹」中真正出錯或出現無理跳躍的那個節點（前提 1、前提 2、推理跳躍或結論）。",
-              "<strong>第二步：</strong>從下方選擇最符合該錯誤的「謬誤卡牌」。",
-              "兩步都選好後，點擊「異議！(OBJECTION)」揭穿對方的錯誤！"
-            ],
-            example: {
-              title: "💡 示範例子（人身攻擊謬誤）：",
-              rows: [
-                { text: "前提 1：管家作證自己在餐具室", tag: "正常事實", flawed: false },
-                { text: "前提 2：管家曾因遲到被解僱", tag: "無關過去", flawed: false },
-                { text: "結論：因此今晚的證詞一定是謊言", tag: "✕ 點擊這步！", flawed: true }
-              ]
-            }
-          },
-          {
-            badge: "規則與進度", badgeClass: "green", title: "💖 回血、提示系統與提前結算",
-            desc: "掌握這些規則能幫你一路通關成為邏輯之神：",
-            bullets: [
-              "<strong>分級回血機制：</strong>當信譽低於 3 顆時，Lv.1–5 需連勝 <strong>" + HEAL_STREAK_LOW + " 宗</strong>、Lv.6–8 需連勝 <strong>" + HEAL_STREAK_HIGH + " 宗</strong>才可回復 <strong>1 顆信譽（♥）</strong>。<strong>Lv.9–10 停用回血！</strong>",
-              "<strong>提示功能：</strong>完成 <strong>" + HINT_UNLOCK_CASES + " 宗完整案件</strong>後即會解鎖！每個階段可使用一次提示。",
-              "<strong>提前結算：</strong>中途想結束可點擊右上角「🛑 提前結算」，系統會依完成進度評分，但會套用懲罰（-15 分、無速度加成、最高評級為 C）。",
-              "<strong>記憶不重複：</strong>系統會自動記住已通關的案件，下一輪會優先挑選未玩過的題目。"
-            ]
-          }
-        ],
         en: [
           {
             badge: "PHASE 1", badgeClass: "", title: "🔍 Pre-Case Investigation Mini-Game",
@@ -1484,6 +1446,44 @@
               "<strong>Hint Function:</strong> Unlocks after you finish <strong>" + HINT_UNLOCK_CASES + " cases</strong>! Use it once per phase.",
               "<strong>End Trial Early:</strong> Tap <strong>🛑 End Trial</strong> in the header to finish early and get graded with a penalty (-15 pts, scaled by progress, no speed bonus, max Grade C).",
               "<strong>No Repeats Across Runs:</strong> Completed cases are saved locally so your next game prioritizes unseen cases."
+            ]
+          }
+        ],
+        zh: [
+          {
+            badge: "階段 1", badgeClass: "", title: "🔍 開庭前蒐證小遊戲",
+            desc: "每宗案件開庭前，你必須先根據線索板上的條件，找出唯一符合所有條件的嫌疑人或證據。",
+            bullets: [
+              "仔細閱讀「本案線索」裡的每一條規則，所有條件必須<strong>同時成立</strong>。",
+              "點擊卡片右上角的「排除」按鈕可暫時劃掉明顯不符的選項，方便縮小範圍。",
+              "選中唯一正確的目標後，點擊底部「鎖定目標！」即可進入法庭審判。"
+            ]
+          },
+          {
+            badge: "階段 2", badgeClass: "gold", title: "⚖️ 法庭審判：找出邏輯漏洞",
+            desc: "進入法庭後，證人或檢察官會提出一段有缺陷的推論。你需要完成兩步反駁：",
+            bullets: [
+              "<strong>第一步：</strong>點擊「邏輯推演樹」中真正出錯或出現無理跳躍的那個節點（前提 1、前提 2、推理跳躍或結論）。",
+              "<strong>第二步：</strong>從下方選擇最符合該錯誤的「謬誤卡牌」。",
+              "兩步都選好後，點擊「異議！(OBJECTION)」揭穿對方的錯誤！"
+            ],
+            example: {
+              title: "💡 示範例子（人身攻擊謬誤）：",
+              rows: [
+                { text: "前提 1：管家作證自己在餐具室", tag: "正常事實", flawed: false },
+                { text: "前提 2：管家曾因遲到被解僱", tag: "無關過去", flawed: false },
+                { text: "結論：因此今晚的證詞一定是謊言", tag: "✕ 點擊這步！", flawed: true }
+              ]
+            }
+          },
+          {
+            badge: "規則與進度", badgeClass: "green", title: "💖 回血、提示系統與提前結算",
+            desc: "掌握這些規則能幫你一路通關成為邏輯之神：",
+            bullets: [
+              "<strong>分級回血機制：</strong>當信譽低於 3 顆時，Lv.1–5 需連勝 <strong>" + HEAL_STREAK_LOW + " 宗</strong>、Lv.6–8 需連勝 <strong>" + HEAL_STREAK_HIGH + " 宗</strong>才可回復 <strong>1 顆信譽（♥）</strong>。<strong>Lv.9–10 停用回血！</strong>",
+              "<strong>提示功能：</strong>完成 <strong>" + HINT_UNLOCK_CASES + " 宗完整案件</strong>後即會解鎖！每個階段可使用一次提示。",
+              "<strong>提前結算：</strong>中途想結束可點擊右上角「🛑 提前結算」，系統會依完成進度評分，但會套用懲罰（-15 分、無速度加成、最高評級為 C）。",
+              "<strong>記憶不重複：</strong>系統會自動記住已通關的案件，下一輪會優先挑選未玩過的題目。"
             ]
           }
         ]
@@ -1614,7 +1614,7 @@
       }
 
       const state = {
-        lang: "zh",
+        lang: "en",
         deck: [],
         caseIdx: 0,
         completedCases: 0,
